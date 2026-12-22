@@ -9,7 +9,7 @@
     // 辞書サイトの管理者が連絡できるURLまたはメールアドレス。User-Agentに載る。
     "CONTACT": "https://example.com/contact",
     // 辞書サイトへ送るリクエスト数の、1日あたりの上限。
-    "DAILY_LIMIT": "1000"
+    "DAILY_LIMIT": "500"
   },
   "durable_objects": {
     "bindings": [{ "name": "GATEWAY", "class_name": "Gateway" }]
