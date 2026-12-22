@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yakugo-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "UPSTREAM": "https://www.dictjuggler.net/yakugo/",
+    // 辞書サイトの管理者が連絡できるURLまたはメールアドレス。User-Agentに載る。
+    "CONTACT": "https://example.com/contact",
+    // 辞書サイトへ送るリクエスト数の、1日あたりの上限。
+    "DAILY_LIMIT": "1000"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "GATEWAY", "class_name": "Gateway" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Gateway"] }],
+  // URLに認証トークンが含まれる場合があるため、リクエストのログは残さない。
+  "observability": { "enabled": false }
+}
